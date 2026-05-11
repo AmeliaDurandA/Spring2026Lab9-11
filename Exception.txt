@@ -1,0 +1,35 @@
+1) Does Double class parseDouble() have a checked or unchecked exception? Why?
+
+The Double class method parseDouble() has an unchecked exception. 
+According to the Java API documentation, parseDouble() can throw a
+NumberFormatException if the String being parsed does not contain a
+valid double value. NumberFormatException is an unchecked exception 
+due to it inheriting from the RuntimeException class. 
+
+Unchecked exceptions are not checked
+by the compiler, meaning the programmer is not required to handle
+them using a try/catch block or declare them using throws.
+
+Example:
+Double.parseDouble("abc");
+
+This would cause a NumberFormatException at runtime because "abc"
+cannot be converted into a double value.
+
+
+2) Does Scanner class constructor, public Scanner(File source) have a checked or unchecked exception? Why?
+
+The Scanner constructor Scanner(File source) has a checked exception.
+
+According to the Java API documentation, the constructor can throw a
+FileNotFoundException if the file does not exist or cannot be opened.
+FileNotFoundException is a checked exception because it inherits from
+IOException rather than RuntimeException. Checked exceptions are checked
+by the compiler, meaning the programmer must either handle the exception
+using a try/catch block or declare it by using throws.
+
+In this lab, the methods used:
+throws IOException
+
+This was required because the Scanner constructor could fail if the file
+could not be found or opened.
